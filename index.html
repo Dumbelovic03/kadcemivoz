@@ -85,6 +85,10 @@ header{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;paddin
 .icon-btn,#swapBtn{width:46px;height:46px;background:var(--glass);border:1px solid var(--edge)}
 [data-theme="light"] .sun,[data-theme="dark"] .moon{display:none}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(42px,6vw,84px);align-items:start}
+main.choosing{display:block;max-width:510px;margin:clamp(30px,10vh,110px) auto clamp(60px,16vh,180px)}
+.choosing .journey{position:static}
+.choosing .board,main:not(.choosing) .search-title{display:none}
+.search-title{text-align:center;margin-bottom:24px;font-size:clamp(26px,4vw,34px);letter-spacing:-.05em;line-height:1.2}
 .journey{position:sticky;top:28px;min-width:0}
 .route,.board-tabs,.train-row,.countdown,.board-empty,.outlook{
   background:var(--glass);border:1px solid var(--edge);
@@ -101,6 +105,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp
 .station small{color:var(--sub);display:block;font-weight:550;font-size:13px;margin-bottom:4px}
 .station strong{display:block;font-size:clamp(15px,1.55vw,18px);font-weight:730;letter-spacing:-.038em;line-height:1.28}
 #swapBtn{background:var(--raised)}
+#swapBtn:disabled{opacity:.46;cursor:default}
 #swapBtn svg{width:23px;height:23px}
 #findBtn{position:relative;width:100%;margin-top:15px;min-height:62px;padding:12px 56px;display:grid;place-items:center;border-radius:36px;color:white;background:var(--red);font-size:18px;font-weight:800;letter-spacing:-.035em;box-shadow:inset 0 1px 0 #ffffff40,0 4px 0 #97251f,0 10px 30px var(--glow);touch-action:manipulation}
 .find-icon{position:absolute;top:7px;left:7px;bottom:7px;aspect-ratio:1;background:#fff;color:#101e40}
@@ -407,19 +412,20 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
     <small>Open-Meteo</small>
   </a>
 </header>
-<main>
+<main class="choosing">
   <section class="journey" aria-label="Smer i sledeći polazak">
+    <h2 class="search-title">Red vožnje BG:voza</h2>
     <div class="route">
       <label class="station">
-        <small>Od</small>
-        <strong id="fromName" aria-hidden="true"></strong>
-        <select id="fromSelect" aria-label="Polazna stanica"></select>
+        <small>Polazak</small>
+        <strong id="fromName" aria-hidden="true">Izaberi stanicu</strong>
+        <select id="fromSelect" autocomplete="off" aria-label="Polazna stanica"><option value="">Izaberi polaznu stanicu</option></select>
       </label>
-      <button id="swapBtn" aria-label="Zameni smer" title="Zameni smer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7l-18 0" /><path d="M18 10l3 -3l-3 -3" /><path d="M6 20l-3 -3l3 -3" /><path d="M3 17l18 0" /></svg></button>
+      <button disabled id="swapBtn" aria-label="Zameni smer" title="Zameni smer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7l-18 0" /><path d="M18 10l3 -3l-3 -3" /><path d="M6 20l-3 -3l3 -3" /><path d="M3 17l18 0" /></svg></button>
       <label class="station">
-        <small>Do</small>
-        <strong id="toName" aria-hidden="true"></strong>
-        <select id="toSelect" aria-label="Odredišna stanica"></select>
+        <small>Odredište</small>
+        <strong id="toName" aria-hidden="true">Izaberi stanicu</strong>
+        <select id="toSelect" autocomplete="off" aria-label="Odredišna stanica"><option value="">Izaberi odredišnu stanicu</option></select>
       </label>
     </div>
     <button id="findBtn" aria-controls="hero" aria-expanded="false"><span class="find-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" /><path d="M18 13l-6 6" /><path d="M6 13l6 6" /></svg></span>Kad će mi voz?</button>
@@ -472,33 +478,39 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
 
 // Stanice sa planiranim stajanjem i približne koordinate za prognozu.
 const stations={
+  bat:{name:'Batajnica',lat:44.9,lon:20.27},
+  kam:{name:'Kamendin',lat:44.88,lon:20.315},
+  zp:{name:'Zemunsko polje',lat:44.873,lon:20.336},
   alt:{name:'Altina',lat:44.861,lon:20.355},
+  zem:{name:'Zemun',lat:44.844,lon:20.379},
+  tos:{name:'Tošin bunar',lat:44.819,lon:20.396},
+  bg:{name:'Beograd Centar',lat:44.794,lon:20.453},
+  laz:{name:'Lazarevac',lat:44.384,lon:20.25},
+  vre:{name:'Vreoci',lat:44.436,lon:20.275},
+  ste:{name:'Stepojevac',lat:44.513,lon:20.29},
+  les:{name:'Leskovac Kolubarski',lat:44.47,lon:20.317},
+  vel:{name:'Veliki Borak',lat:44.53,lon:20.368},
   bar:{name:'Barajevo centar',lat:44.578,lon:20.416},
   bau:{name:'Barajevo ukrsnica',lat:44.599,lon:20.421},
-  bat:{name:'Batajnica',lat:44.9,lon:20.27},
   bel:{name:'Bela Reka',lat:44.637,lon:20.441},
-  bg:{name:'Beograd Centar',lat:44.794,lon:20.453},
-  kam:{name:'Kamendin',lat:44.88,lon:20.315},
-  kar:{name:'Karađorđev park',lat:44.797,lon:20.466},
+  res:{name:'Resnik',lat:44.7,lon:20.46},
   kij:{name:'Kijevo',lat:44.72,lon:20.443},
   kne:{name:'Kneževac',lat:44.737,lon:20.437},
+  rak:{name:'Rakovica',lat:44.751,lon:20.447},
+  kar:{name:'Karađorđev park',lat:44.797,lon:20.466},
+  vuk:{name:'Vukov spomenik',lat:44.805,lon:20.48},
+  pan:{name:'Pančevački most',lat:44.817,lon:20.494},
   km:{name:'Krnjača most',lat:44.838,lon:20.489},
   kr:{name:'Krnjača ukrsnica',lat:44.854,lon:20.5},
-  laz:{name:'Lazarevac',lat:44.384,lon:20.25},
-  les:{name:'Leskovac Kolubarski',lat:44.47,lon:20.317},
-  ovc:{name:'Ovča',lat:44.886,lon:20.542},
-  pan:{name:'Pančevački most',lat:44.817,lon:20.494},
-  rak:{name:'Rakovica',lat:44.751,lon:20.447},
-  res:{name:'Resnik',lat:44.7,lon:20.46},
   seb:{name:'Sebeš',lat:44.865,lon:20.521},
-  ste:{name:'Stepojevac',lat:44.513,lon:20.29},
-  tos:{name:'Tošin bunar',lat:44.819,lon:20.396},
-  vel:{name:'Veliki Borak',lat:44.53,lon:20.368},
-  vre:{name:'Vreoci',lat:44.436,lon:20.275},
-  vuk:{name:'Vukov spomenik',lat:44.805,lon:20.48},
-  zem:{name:'Zemun',lat:44.844,lon:20.379},
-  zp:{name:'Zemunsko polje',lat:44.873,lon:20.336},
+  ovc:{name:'Ovča',lat:44.886,lon:20.542},
 };
+
+// Redosled iz tabela Batajnica – Ovča i Lazarevac – Resnik – Ovča.
+// Zajednička stajanja se nude samo jednom.
+const viaZemun=['bat','kam','zp','alt','zem','tos','bg'];
+const viaResnik=['laz','vre','ste','les','vel','bar','bau','bel','res','kij','kne','rak'];
+const toOvca=['kar','vuk','pan','km','kr','seb','ovc'];
 
 // BG:voz 2026/2027. Stanice su navedene po redosledu vožnje.
 // Dva vremena znače dolazak/polazak. wOff označava izuzetak vikendom i praznicima.
@@ -614,14 +626,7 @@ const PUBLIC_HOLIDAYS = [
   "2027-05-01","2027-05-02","2027-05-03","2027-05-04","2027-11-11"
 ];
 
-const routeKey='kadcemivoz.relacija';
-let originId='km',targetId='vuk';
-try{
-  const saved=JSON.parse(localStorage.getItem(routeKey));
-  if(Array.isArray(saved) && saved.length===2 && saved.every(id=>typeof id==='string' && Object.hasOwn(stations,id)) && saved[0]!==saved[1]){
-    [originId,targetId]=saved;
-  }
-}catch{}
+let originId='',targetId='';
 let showAll = false;
 let boardMode = "upcoming";
 let lastWarningKey = '';
@@ -644,7 +649,7 @@ function directTrains(start,end){
   }
   return list.sort((a,b)=>a.mins-b.mins);
 }
-let routeTrains=directTrains(originId,targetId);
+let routeTrains=[];
 function getTrains(p){
   const restricted=['Sat','Sun'].includes(p.weekday)||PUBLIC_HOLIDAYS.includes(p.key);
   return restricted?routeTrains.filter(t=>!t.wOff):routeTrains;
@@ -666,42 +671,64 @@ function setRevealed(open){
   document.querySelector('.journey').classList.toggle('revealed',open);
 }
 function fillStations(){
-  const from=$('fromSelect'),to=$('toSelect');
-  const direct=document.createElement('optgroup'),other=document.createElement('optgroup');
-  direct.label='Direktne veze';other.label='Bez direktnog voza';
-  from.replaceChildren();
-  for(const [id,station] of Object.entries(stations)){
-    from.add(new Option(station.name,id));
-    if(id===originId)continue;
-    const group=directTrains(originId,id).length?direct:other;
-    group.append(new Option(station.name,id));
+  const from=$('fromSelect'), to=$('toSelect');
+  const west=[...viaZemun,...toOvca];
+  const south=[...viaResnik,'bg',...toOvca];
+  const lines=[
+    {label:'Batajnica – Ovča',ids:west},
+    {label:'Lazarevac – Resnik – Ovča',ids:south}
+  ];
+  function populate(select,groups,allowed){
+    const seen=new Set();
+    select.replaceChildren(select.options[0]);
+    for(const {label,ids} of groups){
+      const group=document.createElement('optgroup');
+      group.label=label;
+      for(const id of ids){
+        if(seen.has(id) || (allowed && !allowed.has(id)))continue;
+        seen.add(id);
+        group.append(new Option(stations[id].name,id));
+      }
+      if(group.children.length)select.append(group);
+    }
   }
-  to.replaceChildren(direct);
-  if(other.children.length)to.append(other);
+  if(from.options.length===1)populate(from,lines);
+  // Kada polazimo preko Resnika, pratimo redosled iz druge tabele.
+  const groups=viaResnik.includes(originId)?[lines[1],lines[0]]:lines;
+  const reachable=originId?new Set():null;
+  if(originId){
+    for(const train of timetable){
+      const stops=Object.keys(train.stops);
+      const index=stops.indexOf(originId);
+      if(index>=0)for(const id of stops.slice(index+1))reachable.add(id);
+    }
+  }
+  populate(to,groups,reachable);
   from.value=originId;to.value=targetId;
-  $('fromName').textContent=stations[originId].name;
-  $('toName').textContent=stations[targetId].name;
+  $('fromName').textContent=stations[originId]?.name||'Izaberi stanicu';
+  $('toName').textContent=stations[targetId]?.name||'Izaberi stanicu';
+  const ready=!!(originId && targetId);
+  document.querySelector('main').classList.toggle('choosing',!ready);
+  const oneWay=ready && !directTrains(targetId,originId).length;
+  $('swapBtn').disabled=(!originId && !targetId) || oneWay;
+  $('swapBtn').title=oneWay?'Nema direktnog voza u suprotnom smeru':'Zameni smer';
 }
 function setRoute(start,end){
   const changed=start!==originId;
-  originId=start;targetId=end;
-  routeTrains=directTrains(start,end);
-  try{localStorage.setItem(routeKey,JSON.stringify([start,end]))}catch{}
+  routeTrains=start && end?directTrains(start,end):[];
+  originId=start;
+  targetId=start && !routeTrains.length?'':end;
   fillStations();
   showAll=false;boardMode='upcoming';
   setRevealed(false);
   render();
   if(changed)updateWeather();
 }
-$('fromSelect').addEventListener('change',e=>{
-  const start=e.target.value;
-  setRoute(start,start===targetId?originId:targetId);
-});
+$('fromSelect').addEventListener('change',e=>setRoute(e.target.value,targetId));
 $('toSelect').addEventListener('change',e=>setRoute(originId,e.target.value));
 function setBoardMode(mode){boardMode=mode;showAll=false;render();}
 function render(now=new Date()){
   const p=localParts(now);
-  const to=stations[targetId].name;
   $('clock').textContent=p.hour+':'+p.minute;
   $('dateDisplay').textContent=p.day+'.'+p.month+'.'+p.year+'.';
   $('upcomingBtn').setAttribute('aria-pressed',String(boardMode==='upcoming'));$('pastBtn').setAttribute('aria-pressed',String(boardMode==='past'));
@@ -714,6 +741,12 @@ function render(now=new Date()){
     w.textContent=holiday?'Danas važi praznični red vožnje.':weekend?'Danas važi vikend red vožnje.':'';
     lastWarningKey=key;
   }
+  if(!originId || !targetId){
+    $('hero').replaceChildren();
+    $('trainList').replaceChildren();
+    return;
+  }
+  const to=stations[targetId].name;
   const all=expired?[]:getTrains(p);
   const trains=all.filter(t=>t.mins>=p.mins);
   const past=all.filter(t=>t.mins<p.mins).reverse();
@@ -785,6 +818,12 @@ $('trainList').addEventListener('click',event=>{
   if(event.target.closest('.reveal-time'))$('findBtn').click();
 });
 $('findBtn').addEventListener('click',()=>{
+  if(!originId || !targetId){
+    const field=$(originId?'toSelect':'fromSelect');
+    field.focus();
+    try{field.showPicker?.()}catch{}
+    return;
+  }
   setRevealed(true);
   render();
   const hero=$('hero'), button=$('findBtn');
@@ -898,10 +937,10 @@ async function updateWeather(){
   const id=originId;
   if(weatherOrigin!==id){
     weatherRequest?.abort();weatherRequest=null;
-    weatherOrigin=id;nextWeatherCheck=0;weatherData=null;
+    weatherOrigin=id;nextWeatherCheck=0;weatherData=null;loadingWeather=false;
     $('weather').hidden=true;
   }
-  if(document.hidden || Date.now()<nextWeatherCheck)return;
+  if(!id || document.hidden || Date.now()<nextWeatherCheck)return;
   const {lat,lon}=stations[id];
   const weatherUrl='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+weatherParams;
   const weatherKey='kadcemivoz.prognoza.'+id;
