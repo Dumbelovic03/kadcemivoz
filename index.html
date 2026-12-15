@@ -6,15 +6,20 @@
 <meta name="theme-color" content="#061628">
 <meta name="description" content="Izaberi polaznu i odredišnu stanicu BG:voza. Proveri sledeći direktan voz, vreme dolaska, prognozu i današnja obaveštenja.">
 <title>Kad će mi voz? · Red vožnje BG:voza</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kad će mi voz?">
 <style>
 @font-face{
   font-family:Manrope;font-weight:200 800;font-display:swap;
-  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.2.5/files/manrope-latin-wght-normal.woff2") format("woff2");
+  src:url("./assets/manrope-latin.woff2") format("woff2");
 }
 @font-face{
   font-family:Manrope;font-weight:200 800;font-display:swap;
-  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.2.5/files/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  src:url("./assets/manrope-latin-ext.woff2") format("woff2");
   unicode-range:U+0100-024F;
 }
 :root{
@@ -41,22 +46,22 @@ body{margin:0;position:relative;min-height:100vh;color:var(--ink);font:16px/1.4 
 }
 .ambient::before{
   background:
-    radial-gradient(ellipse 37% 43% at 10% 61%,#9b304f66,transparent 85%),
-    radial-gradient(ellipse 44% 54% at 40% 39%,#124275b3,transparent 80%);
+    radial-gradient(ellipse 37% 43% at 10% 61%,var(--g1),transparent 85%),
+    radial-gradient(ellipse 44% 54% at 40% 39%,var(--g2),transparent 80%);
 }
 .ambient::after{
   animation-duration:16s;animation-direction:reverse;
   background:
-    radial-gradient(ellipse 48% 53% at 86% 53%,#1467c8c2,transparent 90%),
-    radial-gradient(ellipse 48% 50% at 6% 10%,#16767585,transparent 82%);
+    radial-gradient(ellipse 48% 53% at 86% 53%,var(--g3),transparent 90%),
+    radial-gradient(ellipse 48% 50% at 6% 10%,var(--g4),transparent 82%);
 }
 [data-theme="light"] .ambient::before{
-  background:radial-gradient(ellipse 42% 52% at 14% 75%,#ffbbaf70,transparent 84%);
+  background:radial-gradient(ellipse 42% 52% at 14% 75%,var(--g1),transparent 84%);
 }
 [data-theme="light"] .ambient::after{
   background:
-    radial-gradient(ellipse 65% 75% at 94% 46%,#90c0fa9c,transparent 90%),
-    radial-gradient(ellipse 58% 60% at 7% 0%,#a3ece3a8,transparent 82%);
+    radial-gradient(ellipse 65% 75% at 94% 46%,var(--g2),transparent 90%),
+    radial-gradient(ellipse 58% 60% at 7% 0%,var(--g3),transparent 82%);
 }
 @keyframes drift{
   0%,100%{transform:translate(0,0) scale(1)}
@@ -279,7 +284,41 @@ footer{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px;border
   padding:0 4px;min-width:20px;height:20px;border-radius:14px;
   background:var(--red);color:white;font-size:11px;font-weight:800;
 }
-html:has(#notices[open]){overflow:hidden}
+html:has(dialog[open]){overflow:hidden}
+#themes{
+  color:var(--ink);background:var(--paper);border:1px solid var(--edge);
+  width:min(408px,calc(100% - 28px));border-radius:26px;
+  padding:20px 16px 10px;max-height:90vh;max-height:90dvh;
+  overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 75px #01082560;
+}
+#themes[open]{animation:appear .2s ease-out}
+#themes h2{text-align:center;font-size:22px;letter-spacing:-.045em;margin-bottom:12px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-group{display:grid;gap:9px;text-align:center}
+.theme-group h3{color:var(--sub);font-size:14px;font-weight:650;margin:0}
+.swatch{
+  position:relative;min-height:54px;border-radius:16px;background:linear-gradient(135deg,var(--preview));
+  color:#fff;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff38;
+}
+#lightThemes .swatch{color:#0b1e49;box-shadow:inset 0 0 0 1px #0b1e4926}
+#themes .swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.swatch[aria-pressed="true"]::before{
+  content:"";display:inline-block;width:6px;height:11px;transform:rotate(45deg);
+  border:solid currentColor;border-width:0 2px 2px 0;margin:0 10px 0 0;
+}
+.swatch:focus-visible{outline-offset:2px}
+#themeClose{display:block;width:100%;min-height:46px;border-radius:16px;margin-top:6px;font-size:15px;font-weight:700}
+@media(max-width:360px){
+  #themes{padding-inline:12px}
+  .swatch{font-size:14px}
+}
+@media(max-height:520px){
+  #themes{max-height:96vh;max-height:96dvh;padding-block:10px}
+  #themes h2{margin-bottom:4px}
+  .theme-group{gap:5px}
+  .swatch{min-height:42px}
+  #themeClose{min-height:40px}
+}
 #notices{
   background:#102640;color:var(--ink);border:1px solid var(--edge);
   width:min(510px,calc(100% - 24px));padding:0;overflow:hidden;
@@ -288,7 +327,7 @@ html:has(#notices[open]){overflow:hidden}
 }
 [data-theme="light"] #notices{background:var(--paper)}
 #notices[open]{display:flex;flex-direction:column;animation:appear .24s ease-out}
-#notices::backdrop{background:#010821a1;backdrop-filter:blur(8px)}
+#themes::backdrop,#notices::backdrop{background:#010821a1;backdrop-filter:blur(8px)}
 .notice-heading,.notice-meta,.notice-bottom{justify-content:space-between}
 .notice-heading{padding:18px 18px 14px}
 .notice-heading h2{font-size:22px;letter-spacing:-.045em}
@@ -334,17 +373,28 @@ html:has(#notices[open]){overflow:hidden}
 <script>
 // Primenjujemo temu pre prvog prikaza stranice.
 const themeKey='kadcemivoz.tema';
-// Kolačić ostaje dostupan i kada pregledač ne dozvoli upis u localStorage.
+// Originalni izbori dark i light ostaju plave teme.
+const palettes=[
+  {id:'dark',name:'Plava',mode:'dark',paper:'#061628',glows:'#9b304f66 #124275b3 #1467c8c2 #16767585',preview:'#093442,#071729,#114678'},
+  {id:'dark-zelena',name:'Zelena',mode:'dark',paper:'#041c19',glows:'#1b725266 #14544baf #12915fa6 #66953d8a',preview:'#274d35,#062921,#106345'},
+  {id:'dark-crvena',name:'Crvena',mode:'dark',paper:'#240c16',glows:'#bb4d286e #712337a1 #d3233ca6 #96345891',preview:'#5d2334,#300e1b,#901e2a'},
+  {id:'dark-roze',name:'Roze',mode:'dark',paper:'#220e26',glows:'#e3596764 #8126578e #cf287aa6 #923ea59a',preview:'#622b63,#38102f,#932052'},
+  {id:'dark-ljubicasta',name:'Ljubičasta',mode:'dark',paper:'#140e2b',glows:'#db519852 #442883a0 #7842e5b5 #4a60b397',preview:'#342c69,#201040,#5d31a9'},
+  {id:'light',name:'Plava',mode:'light',paper:'#f1f8fc',glows:'#ffbbaf70 #90c0fa9c #a3ece3a8',preview:'#def7f4,#f1f8fc,#c2defc'},
+  {id:'light-zelena',name:'Zelena',mode:'light',paper:'#effbf2',glows:'#d7ec8b80 #62d89a96 #79e3d6a6',preview:'#c4f3e7,#effbf2,#9de9b8'},
+  {id:'light-crvena',name:'Crvena',mode:'light',paper:'#fff5f0',glows:'#ffb37a89 #fd796d91 #ffa7b0af',preview:'#ffccd2,#fff5f0,#ffae9e'},
+  {id:'light-roze',name:'Roze',mode:'light',paper:'#fff0f7',glows:'#fbb8b38a #ff89c096 #d7a7f5aa',preview:'#eccffa,#fff0f7,#ffaadc'},
+  {id:'light-ljubicasta',name:'Ljubičasta',mode:'light',paper:'#f7f2ff',glows:'#efa5e582 #b68bff9a #a0bcffa8',preview:'#d3dcff,#f7f2ff,#cdb5ff'},
+];
+function paletteById(id){return palettes.find(p=>p.id===id);}
 function readTheme(){
   let saved;
+  try{saved=localStorage.getItem(themeKey)}catch{}
+  if(paletteById(saved))return saved;
   try{
     saved=document.cookie.split(/;\s*/).find(entry=>entry.startsWith(themeKey+'='))?.split('=')[1];
   }catch{}
-  if(saved==='light'||saved==='dark')return saved;
-  // Zadržavamo i izbor sačuvan u ranijim verzijama aplikacije.
-  try{saved=localStorage.getItem(themeKey)}catch{}
-  if(saved==='light'||saved==='dark')return saved;
-  return document.documentElement.dataset.theme||'dark';
+  return paletteById(saved)?.id||document.documentElement.dataset.palette||'dark';
 }
 function saveTheme(theme){
   try{
@@ -353,15 +403,21 @@ function saveTheme(theme){
   }catch{}
   try{localStorage.setItem(themeKey,theme)}catch{}
 }
-function applyTheme(theme=readTheme()){
-  const dark=theme==='dark';
+function applyTheme(id=readTheme()){
+  const theme=paletteById(id)||palettes[0];
   const root=document.documentElement;
-  root.dataset.theme=dark?'dark':'light';
-  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--paper').trim();
+  root.dataset.theme=theme.mode;
+  root.dataset.palette=theme.id;
+  root.style.setProperty('--paper',theme.paper);
+  theme.glows.split(' ').forEach((color,i)=>root.style.setProperty('--g'+(i+1),color));
+  document.querySelector('meta[name="theme-color"]').content=theme.paper;
   const button=document.getElementById('themeBtn');
   if(button){
-    button.title=dark?'Uključi svetlu temu':'Uključi tamnu temu';
+    button.title='Izaberi temu · '+theme.name+(theme.mode==='dark'?' (tamna)':' (svetla)');
     button.setAttribute('aria-label',button.title);
+    for(const option of document.querySelectorAll('#themes .swatch')){
+      option.setAttribute('aria-pressed',String(option.value===theme.id));
+    }
   }
 }
 applyTheme();
@@ -398,7 +454,7 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
 <div class="shell">
 <header>
   <div class="header-actions">
-    <button class="icon-btn" id="themeBtn" aria-label="Promeni temu"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Izaberi temu" aria-haspopup="dialog" aria-controls="themes"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button>
     <button id="noticeBtn" class="icon-btn" title="Današnja obaveštenja" aria-label="Današnja obaveštenja" aria-haspopup="dialog" aria-controls="notices">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg><span id="noticeBadge" aria-hidden="true" hidden></span>
     </button>
@@ -452,6 +508,14 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
 </main>
 <footer><span>Direktni vozovi BG:voza od 13.12.2026. do 11.12.2027.</span><span>Prognoza <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></footer>
 </div>
+<dialog id="themes" aria-labelledby="themesTitle">
+  <h2 id="themesTitle">Izaberi temu</h2>
+  <div class="theme-grid">
+    <div id="darkThemes" class="theme-group" role="group" aria-labelledby="darkHeading"><h3 id="darkHeading">Tamne</h3></div>
+    <div id="lightThemes" class="theme-group" role="group" aria-labelledby="lightHeading"><h3 id="lightHeading">Svetle</h3></div>
+  </div>
+  <button id="themeClose">Zatvori</button>
+</dialog>
 <dialog id="notices" aria-labelledby="noticeTitle">
   <div class="notice-heading">
     <div><h2 id="noticeTitle">Obaveštenja</h2><p id="noticeDate"></p></div>
@@ -795,12 +859,27 @@ function render(now=new Date()){
   $('moreBtn').setAttribute('aria-expanded',String(showAll));
 }
 
+const themes=$('themes');
+for(const theme of palettes){
+  const option=document.createElement('button');
+  option.className='swatch';
+  option.value=theme.id;
+  option.textContent=theme.name;
+  option.setAttribute('aria-label',theme.name+(theme.mode==='dark'?', tamna':', svetla'));
+  option.style.setProperty('--preview',theme.preview);
+  option.addEventListener('click',()=>{
+    saveTheme(theme.id);
+    applyTheme(theme.id);
+    themes.close();
+  });
+  $(theme.mode+'Themes').append(option);
+}
 applyTheme();
 $('themeBtn').addEventListener('click',()=>{
-  const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  saveTheme(theme);
-  applyTheme(theme);
+  themes.showModal();
+  themes.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 });
+$('themeClose').onclick=()=>themes.close();
 window.addEventListener('pageshow',()=>applyTheme());
 window.addEventListener('storage',event=>{
   if(event.key===themeKey)applyTheme();
@@ -1100,11 +1179,13 @@ $('noticeBtn').addEventListener('click',()=>{
   updateNotices(!!checkedAt && Date.now()-checkedAt>60000);
 });
 $('noticeClose').onclick=()=>notices.close();
-notices.addEventListener('click',e=>{
-  if(e.target!==notices)return;
-  const r=notices.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)notices.close();
-});
+for(const dialog of [themes,notices]){
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+}
 for(const id of ['noticeBG','noticeAll'])$(id).onclick=()=>{
   allNotices=id==='noticeAll';
   showNotices();
@@ -1112,6 +1193,11 @@ for(const id of ['noticeBG','noticeAll'])$(id).onclick=()=>{
 };
 updateNotices();
 setInterval(updateNotices,15000);
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{
+    console.warn('Čuvanje reda vožnje za rad bez interneta nije dostupno.');
+  });
+}
 </script>
 </body>
 </html>
