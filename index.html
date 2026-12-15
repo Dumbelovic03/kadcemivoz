@@ -443,6 +443,143 @@ header{animation:appear .4s ease-out}
 .next-row .train-icon{background:linear-gradient(120deg,var(--active),var(--end))}
 .next-row,[data-theme="light"] .next-row{border-color:var(--glow)}
 #picker,#notices,#themes{background-image:radial-gradient(ellipse 100% 180px at 70% -80px,var(--glow),transparent)}
+/* Celodnevni pregled */
+#fullPlan{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
+  margin-top:16px;text-decoration:none;font-size:16px;font-weight:730;color:var(--ink);
+  background:var(--glass);border:1px solid var(--edge);border-radius:28px;
+  transition:background-color .2s,transform .2s;-webkit-tap-highlight-color:transparent;
+}
+#fullPlan svg,#chooseDay svg{color:var(--active)}
+#fullPlan:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#fullPlan:active{transform:none}}
+#fullPlan:focus-visible,.trip summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.plan-nav,#planControls,#planResults,.planning :is(header,.search-title,#findBtn,#fullPlan,#weekendWarning,#hero,.board){display:none}
+.planning #planControls,.planning #planResults{display:block;min-width:0}
+.planning .journey{margin:0}
+@media(max-height:450px){.planning .journey{position:static}}
+.planning .plan-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 0}
+#planTitle{font-size:clamp(21px,4vw,28px);letter-spacing:-.05em;outline:none}
+#planReset{justify-self:end;min-height:44px;font-size:14px;font-weight:700;color:var(--active)}
+.week,#periods,.trip,.no-trip{
+  border:1px solid var(--edge);background:var(--glass);border-radius:22px;
+}
+.week{padding:6px 10px 12px;margin:14px 0}
+.date-bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.date-bar button{min-height:44px;border-radius:22px}
+.date-bar :disabled,#calToday:disabled{opacity:.35;cursor:default}
+.prev::before,.next::before,#chooseDay::after,.trip summary::after{
+  content:"";display:inline-block;width:8px;height:8px;transform:rotate(45deg);
+  border:solid currentColor;border-width:0 2px 2px 0;
+}
+.prev::before{transform:rotate(135deg)}
+.next::before{transform:rotate(-45deg)}
+#chooseDay{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750;font-size:16px}
+#chooseDay svg{width:19px;height:19px}
+#chooseDay::after{width:6px;height:6px;margin-bottom:4px;color:var(--sub)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.days button:disabled{opacity:.32;cursor:default}
+.days button{font-variant-numeric:tabular-nums;font-size:16px;font-weight:770;border-radius:16px;position:relative}
+#weekDays{margin-top:6px}
+#weekDays button{padding:8px 0}
+.days small{display:block;font-weight:600;font-size:12px;color:var(--sub);margin-bottom:3px}
+.days button[aria-pressed="true"],#periods button[aria-pressed="true"]{background:var(--active);color:var(--on-active)}
+.days button[aria-pressed="true"] small{color:inherit}
+.days [aria-current="date"]:not([aria-pressed="true"])::after{
+  content:"";position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;background:var(--active);border-radius:50%;
+}
+#periods{display:flex;padding:4px;border-radius:28px}
+#periods button{min-height:40px;flex:1;border-radius:24px;font-size:14px;font-weight:700;transition:background-color .2s,color .2s}
+#calendar{
+  width:min(394px,calc(100% - 24px));padding:14px;border-radius:24px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--edge);
+  max-height:92vh;max-height:92dvh;overscroll-behavior:contain;
+}
+#calendar[open]{animation:openPanel .24s ease-out}
+#calendarTitle{font-size:18px;letter-spacing:-.04em}
+#monthDays{margin:14px 0;gap:4px 2px}
+#monthDays button{min-height:44px;font-size:15px}
+.cal-actions{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--edge);padding-top:10px}
+.cal-actions button{min-height:44px;padding:0 14px;font-weight:700}
+#calToday{color:var(--active)}
+.plan-summary,.trip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan-summary{margin:0 2px 14px}
+#tripCount{font-size:24px;letter-spacing:-.045em}
+#serviceType{color:var(--sub);font-size:14px;font-weight:600}
+.trip{border-radius:19px;margin-bottom:8px;background:var(--row)}
+.trip summary{
+  list-style:none;display:grid;align-items:center;grid-template-columns:1fr auto 12px;
+  gap:16px;border-radius:inherit;padding:14px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.trip summary::-webkit-details-marker{display:none}
+.trip summary::after{width:7px;height:7px;margin-bottom:4px;color:var(--sub);transition:transform .22s}
+.trip[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.trip[open]{background:var(--glass);border-color:var(--glow)}
+.trip-path{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;line-height:22px;font-size:16px;font-weight:700;letter-spacing:-.03em}
+.trip-path time{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:600}
+.trip-path time:first-child{font-size:20px;color:var(--ink);letter-spacing:-.04em;font-weight:800}
+.trip-path span{padding-left:19px;position:relative}
+.trip-path span::before,.stop-list li::before{
+  content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;border:2px solid var(--active);
+}
+.trip-path span:first-of-type::before{background:var(--active)}
+.trip-path span:first-of-type::after{
+  content:"";position:absolute;width:2px;top:18px;bottom:-9px;left:4px;background:var(--active);opacity:.55;
+}
+.trip-meta{display:grid;gap:4px;justify-items:end;font-size:13px;font-weight:550;color:var(--sub)}
+.trip-meta strong{font-size:14px;color:var(--ink)}
+.trip-info{margin:0 18px;border-top:1px solid var(--edge);padding:14px 0}
+.trip[open] .trip-info{animation:appear .22s ease-out}
+.trip-head{font-size:14px;font-weight:750;letter-spacing:-.02em;margin:0 0 10px}
+.stop-list{margin:0;padding:0;list-style:none;color:var(--sub);font-size:14px}
+.stop-list li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0 7px 20px}
+.stop-list li::before{top:calc(50% - 5px);border-color:currentColor;opacity:.55}
+.stop-list li:not(:last-child)::after{content:"";position:absolute;left:4px;top:calc(50% + 7px);height:calc(100% - 14px);width:2px;background:currentColor;opacity:.25}
+.stop-list .endpoint{color:var(--active);font-weight:760}
+.stop-list .endpoint::before{background:currentColor;opacity:1}
+.stop-list time{text-align:right;font-variant-numeric:tabular-nums}
+.no-trip{text-align:center;color:var(--sub);padding:24px 15px;font-size:15px}
+.no-trip button{display:block;margin:10px auto 0;font-weight:700;color:var(--active);min-height:44px}
+#toTop:not([hidden]){
+  position:fixed;z-index:2;right:max(16px,calc((100% - 1170px)/2));bottom:max(20px,env(safe-area-inset-bottom));
+  background:var(--active);color:var(--on-active);box-shadow:0 4px 24px #09152538;animation:appear .2s;
+}
+@media(hover:hover){
+  #fullPlan:hover,.trip summary:hover,.days button:enabled:not([aria-pressed="true"]):hover,.date-bar button:enabled:hover{background:var(--raised)}
+}
+@media(max-width:800px){
+  .planning .plan-nav{padding:14px 0 16px}
+  .planning .route{padding-block:12px}
+  #planResults{margin-top:22px}
+  .plan-summary{margin-bottom:10px}
+  #tripCount{font-size:20px}
+  .week{margin:10px 0}
+  #fullPlan{min-height:48px;font-size:15px}
+}
+@media(max-width:500px),(min-width:801px) and (max-width:1020px){
+  .trip summary{gap:11px;padding:12px}
+  .trip-path{font-size:14px;column-gap:10px}
+  .trip-path time:first-child{font-size:18px}
+  .trip-meta,#serviceType{font-size:12px}
+  .trip-meta strong,#periods button{font-size:13px}
+  .trip-info{margin:0 12px}
+  .week{padding:4px 6px 8px}
+  #weekDays{margin-top:1px}
+  #weekDays button{padding:6px 0}
+}
+@media(max-width:380px){
+  #planTitle{font-size:19px}
+  #planReset,#periods button{font-size:12px}
+  #chooseDay{gap:6px;font-size:14px}
+  #chooseDay svg{width:17px}
+  .days{gap:1px}
+  .days small{font-size:11px}
+  .trip summary{gap:8px;padding-inline:10px}
+  .trip-meta,.trip-meta strong{font-size:11px}
+  .trip-path{font-size:13px;column-gap:7px}
+  .trip-path span{padding-left:15px}
+  .stop-list{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   button:active,#findBtn:active,#findBtn:hover:not(:active) .find-icon{transform:none}
@@ -564,6 +701,13 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
     <small>Open-Meteo</small>
   </a>
 </header>
+<div class="plan-nav">
+  <button id="backHome" class="icon-btn" aria-label="Nazad na početnu stranicu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+  </button>
+  <h1 id="planTitle" tabindex="-1">Ceo red vožnje</h1>
+  <button id="planReset" hidden>Poništi</button>
+</div>
 <main class="choosing">
   <section class="journey" aria-label="Smer i sledeći polazak">
     <h2 class="search-title">Red vožnje BG:voza</h2>
@@ -579,6 +723,29 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
       </button>
     </div>
     <button id="findBtn" aria-controls="hero" aria-expanded="false"><span class="find-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" /><path d="M18 13l-6 6" /><path d="M6 13l6 6" /></svg></span>Kad će mi voz?</button>
+    <a id="fullPlan" href="#raspored">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+      Ceo red vožnje
+    </a>
+    <div id="planControls">
+      <div class="week">
+        <div class="date-bar">
+          <button class="prev" id="prevWeek" aria-label="Prethodna nedelja"></button>
+          <button id="chooseDay" aria-haspopup="dialog" aria-controls="calendar">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+            <span id="selectedDate"></span>
+          </button>
+          <button class="next" id="nextWeek" aria-label="Sledeća nedelja"></button>
+        </div>
+        <div id="weekDays" class="days" role="group" aria-label="Dan putovanja"></div>
+      </div>
+      <div id="periods" role="group" aria-label="Vreme polaska">
+        <button value="sve" aria-pressed="true">Ceo dan</button>
+        <button value="jutro" aria-pressed="false">Do 12 h</button>
+        <button value="popodne" aria-pressed="false">12–18 h</button>
+        <button value="vece" aria-pressed="false">Od 18 h</button>
+      </div>
+    </div>
     <div id="weekendWarning" class="warning" role="status"></div>
     <div class="hero" id="hero" hidden tabindex="-1" role="group" aria-labelledby="nextLabel"></div>
   </section>
@@ -599,9 +766,31 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
       <button id="moreBtn" aria-controls="trainList" hidden>Prikaži sve polaske</button>
     </div>
   </section>
+  <section id="planResults" aria-labelledby="tripCount">
+    <div class="plan-summary" role="status" aria-atomic="true">
+      <h2 id="tripCount"></h2>
+      <span id="serviceType"></span>
+    </div>
+    <div id="trips"></div>
+    <button id="toTop" class="icon-btn" aria-label="Nazad na izbor datuma i stanica" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </button>
+  </section>
 </main>
 <footer><span>Direktni vozovi BG:voza od 13.12.2026. do 11.12.2027.</span><span>Prognoza <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></footer>
 </div>
+<dialog id="calendar" aria-labelledby="calendarTitle">
+  <div class="date-bar">
+    <button class="prev" id="prevMonth" aria-label="Prethodni mesec"></button>
+    <h2 id="calendarTitle" aria-live="polite"></h2>
+    <button class="next" id="nextMonth" aria-label="Sledeći mesec"></button>
+  </div>
+  <div id="monthDays" class="days"></div>
+  <div class="cal-actions">
+    <button id="calToday">Danas</button>
+    <button id="calClose">Zatvori</button>
+  </div>
+</dialog>
 <dialog id="picker" aria-labelledby="pickerTitle">
   <div class="notice-heading">
     <h2 id="pickerTitle">Polazna stanica</h2>
@@ -799,7 +988,7 @@ const PUBLIC_HOLIDAYS = [
   "2027-05-01","2027-05-02","2027-05-03","2027-05-04","2027-11-11"
 ];
 
-let originId='',targetId='';
+let originId='',targetId='',planning=false;
 let showAll = false;
 let boardMode = "upcoming";
 let lastWarningKey = '';
@@ -814,20 +1003,24 @@ function t2m(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
 function directTrains(start,end){
   const list=[];
   for(const train of timetable){
-    const a=train.stops[start],b=train.stops[end];
+    // Bez filtera prikazujemo voz od prve do poslednje stanice.
+    const ids=Object.keys(train.stops);
+    const from=start||ids[0],to=end||ids.at(-1);
+    const a=train.stops[from],b=train.stops[to];
+    if(from===to)continue;
     if(!a || !b)continue;
     const time=a.split('/').at(-1), arrival=b.split('/')[0];
     if(time>=arrival)continue;
-    list.push({number:train.number,wOff:train.wOff,time,arrival,mins:t2m(time),dest:Object.keys(train.stops).at(-1)});
+    list.push({number:train.number,wOff:train.wOff,time,arrival,mins:t2m(time),from,to,dest:ids.at(-1)});
   }
   return list.sort((a,b)=>a.mins-b.mins);
 }
 let routeTrains=[];
-function getTrains(p){
+function getTrains(p,trains=routeTrains){
   const restricted=['Sat','Sun'].includes(p.weekday)||PUBLIC_HOLIDAYS.includes(p.key);
-  return restricted?routeTrains.filter(t=>!t.wOff):routeTrains;
+  return restricted?trains.filter(t=>!t.wOff):trains;
 }
-const lastDay='2027-12-11';
+const firstDay='2026-12-13',lastDay='2027-12-11';
 const destinationFor={bat:'Batajnicu',ovc:'Ovču',res:'Resnik',laz:'Lazarevac',zem:'Zemun',bg:'Beograd Centar'};
 
 // Svi vozovi polaze posle pomeranja sata. Kao oslonac za razliku u minutima
@@ -869,10 +1062,12 @@ function stationGroups(from){
 function fillStations(){
   $('fromSelect').value=originId;
   $('toSelect').value=targetId;
-  $('fromName').textContent=stations[originId]?.name||'Izaberi stanicu';
-  $('toName').textContent=stations[targetId]?.name||'Izaberi stanicu';
+  const placeholder=planning?'Sve stanice':'Izaberi stanicu';
+  $('fromName').textContent=stations[originId]?.name||placeholder;
+  $('toName').textContent=stations[targetId]?.name||placeholder;
+  $('fullPlan').href=planHash();
   const ready=!!(originId && targetId);
-  document.querySelector('main').classList.toggle('choosing',!ready);
+  document.querySelector('main').classList.toggle('choosing',!ready&&!planning);
   const oneWay=ready && !directTrains(targetId,originId).length;
   $('swapBtn').disabled=(!originId && !targetId) || oneWay;
   $('swapBtn').title=oneWay?'Nema direktnog voza u suprotnom smeru':'Zameni smer';
@@ -889,6 +1084,7 @@ function setRoute(start,end){
   setRevealed(false);
   render();
   if(changed)updateWeather();
+  if(planning)drawTrips();
   for(const id of ['fromName','toName']){
     motion($(id),[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}]);
   }
@@ -897,7 +1093,7 @@ function setRoute(start,end){
   if(Math.abs(dy)>2 && Math.abs(dy)<innerHeight/2){
     motion(document.querySelector('.journey'),[{transform:'translateY('+dy+'px)'},{transform:'none'}],360);
   }
-  if(targetId&&originId){
+  if(!planning&&targetId&&originId){
     motion(document.querySelector('.board-head'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}]);
     animateRows();
   }
@@ -1016,8 +1212,12 @@ function render(now=new Date()){
   $('clock').textContent=p.hour+':'+p.minute;
   $('dateDisplay').textContent=p.day+'.'+p.month+'.'+p.year+'.';
   $('upcomingBtn').setAttribute('aria-pressed',String(boardMode==='upcoming'));$('pastBtn').setAttribute('aria-pressed',String(boardMode==='past'));
+  if(planning&&p.key!==weekToday){
+    drawWeek();
+    if($('calendar').open)drawMonth(0);
+  }
   const holiday=PUBLIC_HOLIDAYS.includes(p.key), weekend=['Sat','Sun'].includes(p.weekday);
-  const expired=p.key<'2026-12-13'||p.key>lastDay;
+  const expired=p.key<firstDay||p.key>lastDay;
   const key=p.key+'|'+holiday+'|'+weekend+'|'+expired;
   if(key!==lastWarningKey){
     const w=$('weekendWarning');
@@ -1163,6 +1363,202 @@ $('moreBtn').addEventListener('click',()=>{
   if(showAll)animateRows(7);
 });
 
+// Ceo red vožnje. Datumi su vezani za Beograd, računanje dana za podne po UTC.
+const periods={sve:[0,1440],jutro:[0,720],popodne:[720,1080],vece:[1080,1440]};
+const dayNames=['Pon','Uto','Sre','Čet','Pet','Sub','Ned'];
+const monthNames=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+const homeTitle=document.title;
+let planDate='',period='sve',calendarMonth='',weekToday='';
+function dateAt(key){return new Date(key+'T12:00:00Z')}
+function addDays(key,n){
+  const d=dateAt(key);
+  d.setUTCDate(d.getUTCDate()+n);
+  return d.toISOString().slice(0,10);
+}
+function mondayIndex(key){return (dateAt(key).getUTCDay()+6)%7}
+function clampDate(key){return key<firstDay?firstDay:key>lastDay?lastDay:key}
+function validDate(key){
+  return /^\d{4}-\d{2}-\d{2}$/.test(key)&&key>=firstDay&&key<=lastDay&&
+    Number.isFinite(dateAt(key).getTime())&&addDays(key,0)===key;
+}
+function dateLabel(key,withYear=true){
+  const d=dateAt(key);
+  return d.getUTCDate()+'. '+monthNames[d.getUTCMonth()]+(withYear?' '+d.getUTCFullYear()+'.':'');
+}
+function dayButton(key,today,shortName=''){
+  const label=dateLabel(key);
+  const prefix=key===today?'Danas, ':key===addDays(today,1)?'Sutra, ':'';
+  return `<button value="${key}" aria-label="${prefix}${label}" aria-pressed="${key===planDate}"
+    ${key===today?'aria-current="date"':''} ${clampDate(key)!==key?'disabled':''}>
+    ${shortName?'<small>'+shortName+'</small>':''}${Number(key.slice(-2))}</button>`;
+}
+function drawWeek(){
+  const today=localParts(new Date()).key;
+  weekToday=today;
+  const monday=addDays(planDate,-mondayIndex(planDate));
+  $('prevWeek').disabled=monday<=firstDay;
+  $('nextWeek').disabled=addDays(monday,7)>lastDay;
+  const prefix=planDate===today?'Danas, ':planDate===addDays(today,1)?'Sutra, ':'';
+  const label=dateLabel(planDate);
+  $('selectedDate').textContent=prefix+dateLabel(planDate,!prefix);
+  $('chooseDay').setAttribute('aria-label','Izaberi datum, '+label);
+  $('weekDays').innerHTML=dayNames.map((name,i)=>dayButton(addDays(monday,i),today,name)).join('');
+}
+function drawMonth(delta){
+  const d=dateAt(calendarMonth);
+  d.setUTCMonth(d.getUTCMonth()+delta);
+  calendarMonth=d.toISOString().slice(0,10);
+  const name=monthNames[d.getUTCMonth()];
+  $('calendarTitle').textContent=name[0].toUpperCase()+name.slice(1)+' '+d.getUTCFullYear()+'.';
+  const start=mondayIndex(calendarMonth);
+  const today=localParts(new Date()).key;
+  $('calToday').disabled=today!==clampDate(today);
+  $('prevMonth').disabled=calendarMonth<=firstDay;
+  d.setUTCMonth(d.getUTCMonth()+1);
+  const next=d.toISOString().slice(0,10);
+  $('nextMonth').disabled=next>lastDay;
+  let html=dayNames.map(name=>'<small>'+name+'</small>').join('')+'<span></span>'.repeat(start);
+  for(let day=calendarMonth;day<next;day=addDays(day,1))html+=dayButton(day,today);
+  $('monthDays').innerHTML=html;
+}
+function selectDay(key){
+  if(!validDate(key))return;
+  planDate=key;
+  drawWeek();
+  drawTrips();
+}
+$('prevWeek').onclick=()=>selectDay(clampDate(addDays(planDate,-7)));
+$('nextWeek').onclick=()=>selectDay(clampDate(addDays(planDate,7)));
+$('chooseDay').onclick=()=>{
+  calendarMonth=planDate.slice(0,8)+'01';
+  drawMonth(0);
+  $('calendar').showModal();
+  $('monthDays').querySelector('[aria-pressed="true"]').focus();
+};
+$('prevMonth').onclick=()=>drawMonth(-1);
+$('nextMonth').onclick=()=>drawMonth(1);
+$('calClose').onclick=()=>$('calendar').close();
+$('calToday').onclick=()=>{
+  $('calendar').close();
+  selectDay(localParts(new Date()).key);
+};
+$('weekDays').onclick=$('monthDays').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const inCalendar=$('calendar').open;
+  if(inCalendar)$('calendar').close();
+  selectDay(button.value);
+  if(!inCalendar)$('weekDays').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+};
+$('periods').onclick=e=>{
+  const button=e.target.closest('button');
+  if(button){period=button.value;drawTrips()}
+};
+$('planReset').onclick=()=>{
+  period='sve';
+  setRoute('','');
+  $('fromSelect').focus({preventScroll:true});
+};
+function tripCount(n){
+  const suffix=n%100>=11&&n%100<=14?'polazaka':n%10===1?'polazak':n%10>=2&&n%10<=4?'polaska':'polazaka';
+  return n+' '+suffix;
+}
+function tripCard(t){
+  return `<details class="trip" data-train="${t.number}">
+    <summary>
+      <span class="trip-path">
+        <time>${t.time}</time><span>${stations[t.from].name}</span>
+        <time>${t.arrival}</time><span>${stations[t.to].name}</span>
+      </span>
+      <span class="trip-meta"><strong>${waitText(t2m(t.arrival)-t.mins)}</strong>Voz ${t.number}</span>
+    </summary>
+  </details>`;
+}
+// Vremena na svim stanicama učitavamo tek kada se otvori pojedinačni voz.
+$('trips').addEventListener('toggle',e=>{
+  const card=e.target;
+  if(!card.open||card.querySelector('.trip-info'))return;
+  const train=timetable.find(t=>t.number===card.dataset.train);
+  const ids=Object.keys(train.stops);
+  const start=originId||ids[0],end=targetId||ids.at(-1);
+  const stops=ids.map(id=>{
+    const [arrival,departure]=train.stops[id].split('/');
+    const times=departure?`<time>Dol. ${arrival}</time> · <time>Pol. ${departure}</time>`:`<time>${arrival}</time>`;
+    return `<li class="${id===start||id===end?'endpoint':''}">
+      <span>${stations[id].name}</span><span>${times}</span></li>`;
+  });
+  card.insertAdjacentHTML('beforeend',`<div class="trip-info">
+    <h3 class="trip-head">Voz ${train.number} za ${destinationFor[ids.at(-1)]}</h3>
+    <ol class="stop-list">${stops.join('')}</ol></div>`);
+},true);
+function drawTrips(){
+  const p=localParts(dateAt(planDate));
+  const [start,end]=periods[period];
+  const all=getTrains(p,directTrains(originId,targetId));
+  const list=all.filter(t=>t.mins>=start&&t.mins<end);
+  $('planReset').hidden=!originId&&!targetId&&period==='sve';
+  $('tripCount').textContent=tripCount(list.length);
+  $('serviceType').textContent=PUBLIC_HOLIDAYS.includes(p.key)?'Praznik':['Sat','Sun'].includes(p.weekday)?'Vikend':'Radni dan';
+  for(const button of $('periods').children)button.setAttribute('aria-pressed',String(period===button.value));
+  const message=all.length?'Nema polazaka u ovom delu dana.':'Nema direktnih vozova za izabrani dan.';
+  $('trips').innerHTML=list.length?list.map(tripCard).join(''):
+    `<div class="no-trip">${message}<button>${all.length?'Prikaži ceo dan':'Izaberi drugi datum'}</button></div>`;
+  const retry=$('trips').querySelector('.no-trip button');
+  if(retry)retry.onclick=()=>all.length?$('periods').firstElementChild.click():$('chooseDay').click();
+  // Posle izmene filtera na širokom ekranu prikaži početak nove liste.
+  if($('planResults').getBoundingClientRect().top<0)window.scrollTo(0,0);
+  motion($('trips'),[{opacity:.45,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210);
+  history.replaceState(history.state,'',planHash(planDate,period));
+}
+function planHash(date,part){
+  const params=new URLSearchParams();
+  if(date)params.set('datum',date);
+  if(originId)params.set('od',originId);
+  if(targetId)params.set('do',targetId);
+  if(part&&part!=='sve')params.set('deo',part);
+  return '#raspored'+(params.toString()?'?'+params:'');
+}
+function switchView(){
+  const [path,search]=location.hash.split('?');
+  const wasPlanning=planning;
+  planning=path==='#raspored';
+  if(!planning&&!wasPlanning)return;
+  document.body.classList.toggle('planning',planning);
+  document.querySelector('.journey').setAttribute('aria-label',planning?'Stanice i vreme putovanja':'Smer i sledeći polazak');
+  document.title=planning?'Ceo red vožnje · Bg voz':homeTitle;
+  if(planning){
+    const params=new URLSearchParams(search);
+    const station=key=>Object.hasOwn(stations,params.get(key))?params.get(key):'';
+    const day=params.get('datum');
+    planDate=validDate(day)?day:clampDate(localParts(new Date()).key);
+    period=Object.hasOwn(periods,params.get('deo'))?params.get('deo'):'sve';
+    drawWeek();
+    const from=station('od'),to=station('do');
+    if(from!==originId||to!==targetId)setRoute(from,to);
+    else {fillStations();drawTrips()}
+  }else{
+    fillStations();render();
+  }
+  window.scrollTo(0,0);
+  $(planning?'planTitle':'fullPlan').focus({preventScroll:true});
+}
+$('fullPlan').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  history.pushState({fromHome:true},'',$('fullPlan').href);
+  switchView();
+});
+$('backHome').onclick=()=>{
+  if(history.state?.fromHome)history.back();
+  else {history.replaceState(null,'',location.pathname+location.search);switchView()}
+};
+window.addEventListener('hashchange',switchView);
+window.addEventListener('scroll',()=>{$('toTop').hidden=window.scrollY<450},{passive:true});
+$('toTop').onclick=()=>{
+  window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
+  $('planTitle').focus({preventScroll:true});
+};
+
 // Vremenski uslovi
 const weatherIcons={
   sun:'<path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />',
@@ -1287,6 +1683,7 @@ async function updateWeather(){
 }
 fillStations();
 render();
+switchView();
 motion($('findBtn'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],480,100);
 setInterval(render,15000);
 updateWeather();
@@ -1416,7 +1813,7 @@ $('noticeBtn').addEventListener('click',()=>{
   updateNotices(!!checkedAt && Date.now()-checkedAt>60000);
 });
 $('noticeClose').onclick=()=>notices.close();
-for(const dialog of [themes,notices,picker]){
+for(const dialog of [themes,notices,picker,$('calendar')]){
   dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();

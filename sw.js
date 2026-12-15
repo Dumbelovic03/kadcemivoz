@@ -1,6 +1,6 @@
 // Keš je ograničen na ovu aplikaciju na GitHub Pages.
 const prefix='kadcemivoz-static-';
-const version=prefix+'2';
+const version=prefix+'3';
 const scope=self.registration.scope;
 const home=new URL('index.html',scope).href;
 const files=['manifest.webmanifest','assets/icon-192.png','assets/icon-512.png',
@@ -47,7 +47,9 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||!request.url.startsWith(scope))return;
   const url=new URL(request.url);
+  // Sve relacije i datumi posle #raspored koriste istu sačuvanu stranicu.
   url.search='';
+  url.hash='';
   if(request.mode==='navigate' && (url.href===scope||url.href===home)){
     event.respondWith(openApp(request));
   }else if(files.includes(url.href)){
