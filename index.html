@@ -72,11 +72,10 @@ svg{width:21px;height:21px;vertical-align:middle;flex-shrink:0}
 .brand,.current,.board-head,.board-tabs,.detail,.countdown,.departure,.board-actions,footer{display:flex;align-items:center}
 .board-head,footer{justify-content:space-between}
 header{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;padding:30px 0 38px}
-#weather{justify-self:end;text-decoration:none;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:5px 14px;text-align:center}
+#weather{justify-self:end;text-decoration:none;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:11px 14px;text-align:center}
 #weather:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 #weather span{display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.3;font-size:15px}
 #weather svg{width:18px;height:18px}
-#weather small{display:block;font-size:10px;line-height:1.35;color:var(--sub);font-weight:550}
 .identity{text-align:center}
 .brand{justify-content:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:-.055em;line-height:1.25}
 .brand img{width:30px;height:20px;border-radius:4px;box-shadow:0 0 0 1px #ffffff24}
@@ -146,16 +145,16 @@ main.choosing{display:block;max-width:510px;margin:clamp(30px,10vh,110px) auto c
 
 /* Prognoza uz polazak */
 .outlook{
-  margin:24px auto 0;display:flex;align-items:center;gap:13px;
-  padding:15px 16px;border-radius:21px;text-align:left;
+  margin:24px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:10px 16px;border-radius:21px;text-align:left;
   font-size:15px;line-height:1.45;
 }
 .outlook-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--raised)}
 .outlook-icon svg{width:24px;height:24px}
-.outlook p{margin-top:3px;color:var(--sub);font-size:14px;font-weight:550;text-wrap:pretty}
 .outlook:empty{display:none}
 .hero.emphasis .outlook{animation:appear .44s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
+.signature{font-weight:800;letter-spacing:.055em}
 footer a{color:inherit;text-underline-offset:3px}
 
 /* Red vožnje */
@@ -234,9 +233,8 @@ footer{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px;border
   .find-icon{top:6px;bottom:6px;left:6px}
   .hero{padding:32px 0 36px}
   .hero-label{font-size:15px}
-  .outlook{margin-top:20px;padding:13px 14px;gap:11px}
+  .outlook{margin-top:20px;padding:10px 14px;gap:11px}
   .outlook-icon{width:38px;height:38px}
-  .outlook p{font-size:13px}
   .next-time{font-size:clamp(64px,18vw,84px);margin:4px auto 14px}
   .detail{gap:10px;font-size:14px}
   .countdown{font-size:14px;padding:7px 12px}
@@ -693,12 +691,11 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
     </button>
   </div>
   <div class="identity">
-    <h1 class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA2FBMVEXGNjzv7+77+vrc1NLCz9zi3Nvm4+L///8MQHaXOEu+aCjMe3wNQXduU3Hz8/PZx8bNb3HANDfWpCvl09LOr6/DkSeEUWrKYGK/cyXeubjAXizCWFbPiYu9QDHRoaK9fR+sTVnUz8zix8a8aWvQhILWlJW/P0DCTi7AfXfx2tvenqDETlHQkSj57u3KiEXFkZLFRkvIPELAgEa/c1WldCPaqqvNgyjAeDjUu3iHWHC9hofIpmrCm0j14+TKcyq2jS18YzvMq4PNsGm+qItlcV2xOT2dfGGgMT6g9kFxAAACiUlEQVRYw+3V2XKbMBQGYElEUgItiMVlh7AaDI53O/ESZ+/7v1FFe+l0xq7oXf4ZpOGCbw46EgDwlf+aYd+e3LP48+mmP0wvq+rj7aOqGr0Prly87jaycx97m93zohT2qt3xJQRAvnd4qS/7XS5YZbkLvc6S/wyyvvcFK3zmxl4HniED/bjXvWfRl17EtjyQg3i5zr3YsZ25cIuX83jpbOQjv5bxYine6DCWjbUxMFo+OnEP21uXB12Ov8dlHxvx6Wh4hvFm8HHwdNmjNye57XI3n9914ZPf3d+cG3B9ku+zWTMtFykDsxlzF+W0mc0evl2fmc9AwMbs0XhVU+CqlrH21Rz8EAKn6lgPvc0YTmu08UJgIl8MLKjqg9BzaYRMbwimEI3EwFRFJm/XiGLq8tmlai0GQojhCDQEqpDYIFAxVMXAJCEEVROrS5QhTJJErMupJGE8aYJMVQK/wliSNGFQ0raZoiAlYJmmSVgYxETbsoKDRZBpXYliayjxNZS2LM9RkSuVREgiCKYJgdhCiFJ+WZJKJCwGuilUzUmxWiF3VWw1FZqmGBiZHMyUSEF5FNymHHTFwABDGEVZ0HW5mkQQmoJHjxEIFS1TGAczK+cHJxADbUIsV3PfbaS8W5IWYaI8XJ8NXp3EYrXrv2irbGJNtpF2769MJbo6N4CeBDFmPzo+mCQ4sYDvOA1jNT03n4BUkdvW0wE/LxjrYLhuHZsKgbXsDI2hjiW+o8vQ4D/pVAykufzYtgrBkJCibdfyBQV+DiKmx8Nc03CiFeEgtMeiIB0zOaxNExNyKB/tAxUGKRo1Lv9CEHPlF5fU91eQ0sOosW17WtSU9gN2Zn2gFwfQnvMFfoH/kF/Ap4ldguVJSAAAAABJRU5ErkJggg==" width="30" height="20" alt="">Bg voz</h1>
+    <h1 class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA2FBMVEXGNjzv7+77+vrc1NLCz9zi3Nvm4+L///8MQHaXOEu+aCjMe3wNQXduU3Hz8/PZx8bNb3HANDfWpCvl09LOr6/DkSeEUWrKYGK/cyXeubjAXizCWFbPiYu9QDHRoaK9fR+sTVnUz8zix8a8aWvQhILWlJW/P0DCTi7AfXfx2tvenqDETlHQkSj57u3KiEXFkZLFRkvIPELAgEa/c1WldCPaqqvNgyjAeDjUu3iHWHC9hofIpmrCm0j14+TKcyq2jS18YzvMq4PNsGm+qItlcV2xOT2dfGGgMT6g9kFxAAACiUlEQVRYw+3V2XKbMBQGYElEUgItiMVlh7AaDI53O/ESZ+/7v1FFe+l0xq7oXf4ZpOGCbw46EgDwlf+aYd+e3LP48+mmP0wvq+rj7aOqGr0Prly87jaycx97m93zohT2qt3xJQRAvnd4qS/7XS5YZbkLvc6S/wyyvvcFK3zmxl4HniED/bjXvWfRl17EtjyQg3i5zr3YsZ25cIuX83jpbOQjv5bxYine6DCWjbUxMFo+OnEP21uXB12Ov8dlHxvx6Wh4hvFm8HHwdNmjNye57XI3n9914ZPf3d+cG3B9ku+zWTMtFykDsxlzF+W0mc0evl2fmc9AwMbs0XhVU+CqlrH21Rz8EAKn6lgPvc0YTmu08UJgIl8MLKjqg9BzaYRMbwimEI3EwFRFJm/XiGLq8tmlai0GQojhCDQEqpDYIFAxVMXAJCEEVROrS5QhTJJErMupJGE8aYJMVQK/wliSNGFQ0raZoiAlYJmmSVgYxETbsoKDRZBpXYliayjxNZS2LM9RkSuVREgiCKYJgdhCiFJ+WZJKJCwGuilUzUmxWiF3VWw1FZqmGBiZHMyUSEF5FNymHHTFwABDGEVZ0HW5mkQQmoJHjxEIFS1TGAczK+cHJxADbUIsV3PfbaS8W5IWYaI8XJ8NXp3EYrXrv2irbGJNtpF2769MJbo6N4CeBDFmPzo+mCQ4sYDvOA1jNT03n4BUkdvW0wE/LxjrYLhuHZsKgbXsDI2hjiW+o8vQ4D/pVAykufzYtgrBkJCibdfyBQV+DiKmx8Nc03CiFeEgtMeiIB0zOaxNExNyKB/tAxUGKRo1Lv9CEHPlF5fU91eQ0sOosW17WtSU9gN2Zn2gFwfQnvMFfoH/kF/Ap4ldguVJSAAAAABJRU5ErkJggg==" width="30" height="20" alt="">BG:VOZ</h1>
     <div class="current"><span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span></div>
   </div>
   <a id="weather" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>
     <span><svg id="weatherIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg><strong id="temperature"></strong></span>
-    <small>Open-Meteo</small>
   </a>
 </header>
 <div class="plan-nav">
@@ -777,7 +774,7 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
     </button>
   </section>
 </main>
-<footer><span>Direktni vozovi BG:voza od 13.12.2026. do 11.12.2027.</span><span>Prognoza <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></footer>
+<footer><span class="signature">STUDENTI POBEDJUJU™</span><span>Prognoza <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></footer>
 </div>
 <dialog id="calendar" aria-labelledby="calendarTitle">
   <div class="date-bar">
@@ -1059,6 +1056,22 @@ function stationGroups(from){
     return true;
   })})).filter(group=>group.ids.length);
 }
+// Pamtimo samo potvrđenu pretragu. Rezultati se svaki put računaju iznova.
+const lastSearchKey='kadcemivoz.poslednjaPretraga';
+let restoredRoute=false;
+function restoreLastSearch(){
+  if(location.hash.split('?')[0]==='#raspored')return;
+  try{
+    const pair=JSON.parse(localStorage.getItem(lastSearchKey));
+    if(!Array.isArray(pair)||pair.length!==2||
+       !pair.every(id=>typeof id==='string'&&Object.hasOwn(stations,id)))return;
+    const trains=directTrains(...pair);
+    if(!trains.length)return;
+    [originId,targetId]=pair;
+    routeTrains=trains;
+    restoredRoute=true;
+  }catch{}
+}
 function fillStations(){
   $('fromSelect').value=originId;
   $('toSelect').value=targetId;
@@ -1067,7 +1080,7 @@ function fillStations(){
   $('toName').textContent=stations[targetId]?.name||placeholder;
   $('fullPlan').href=planHash();
   const ready=!!(originId && targetId);
-  document.querySelector('main').classList.toggle('choosing',!ready&&!planning);
+  document.querySelector('main').classList.toggle('choosing',!planning&&(!ready||restoredRoute));
   const oneWay=ready && !directTrains(targetId,originId).length;
   $('swapBtn').disabled=(!originId && !targetId) || oneWay;
   $('swapBtn').title=oneWay?'Nema direktnog voza u suprotnom smeru':'Zameni smer';
@@ -1076,6 +1089,7 @@ function setRoute(start,end){
   const route=document.querySelector('.route');
   const previous=route.getBoundingClientRect();
   const changed=start!==originId;
+  restoredRoute=false;
   routeTrains=start && end?directTrains(start,end):[];
   originId=start;
   targetId=start && !routeTrains.length?'':end;
@@ -1225,7 +1239,7 @@ function render(now=new Date()){
     w.textContent=holiday?'Danas važi praznični red vožnje.':weekend?'Danas važi vikend red vožnje.':'';
     lastWarningKey=key;
   }
-  if(!originId || !targetId){
+  if(restoredRoute || !originId || !targetId){
     $('hero').replaceChildren();
     $('trainList').replaceChildren();
     return;
@@ -1328,8 +1342,13 @@ $('findBtn').addEventListener('click',()=>{
     openPicker(!originId);
     return;
   }
+  try{localStorage.setItem(lastSearchKey,JSON.stringify([originId,targetId]))}catch{}
+  const wasRestored=restoredRoute;
+  restoredRoute=false;
   setRevealed(true);
+  if(wasRestored)fillStations();
   render();
+  if(wasRestored)animateRows();
   motion(document.querySelector('.hero-label'),[{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}]);
   motion(document.querySelector('.detail'),[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],340,110);
   motion(document.querySelector('.next-row .train-icon'),[{transform:'scale(.75)'},{transform:'scale(1.12)'},{transform:'none'}],460);
@@ -1525,7 +1544,7 @@ function switchView(){
   if(!planning&&!wasPlanning)return;
   document.body.classList.toggle('planning',planning);
   document.querySelector('.journey').setAttribute('aria-label',planning?'Stanice i vreme putovanja':'Smer i sledeći polazak');
-  document.title=planning?'Ceo red vožnje · Bg voz':homeTitle;
+  document.title=planning?'Ceo red vožnje · BG:VOZ':homeTitle;
   if(planning){
     const params=new URLSearchParams(search);
     const station=key=>Object.hasOwn(stations,params.get(key))?params.get(key):'';
@@ -1583,24 +1602,8 @@ function weatherCondition(code,day){
   return [null,''];
 }
 // Prognoza za okolinu polazne stanice bez pristupa lokaciji uređaja.
-const weatherParams='&current=temperature_2m,weather_code,is_day&minutely_15=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,precipitation&forecast_minutely_15=104&timeformat=unixtime&timezone=Europe%2FBelgrade';
+const weatherParams='&current=temperature_2m,weather_code,is_day&minutely_15=temperature_2m,weather_code,is_day&forecast_minutely_15=104&timeformat=unixtime&timezone=Europe%2FBelgrade';
 let weatherOrigin='',weatherData=null,loadingWeather=false,nextWeatherCheck=0,weatherRequest;
-
-function clothingAdvice(feels,icon,wind,precipitation){
-  const layers=feels<=0?'Obuci zimsku jaknu i stavi rukavice.':
-    feels<=7?'Obuci toplu jaknu.':
-    feels<=14?'Obuci laganu jaknu.':
-    feels<=19?'Ponesi tanji duks.':
-    feels<=27?'Dovoljna je majica kratkih rukava.':'Obuci laganu, prozračnu odeću.';
-  if(icon==='snow')return layers+' Obuj nepromočive čizme.';
-  if(icon==='storm')return layers+' Sačekaj voz u zatvorenom zbog grmljavine.';
-  if(icon==='rain' || precipitation>0){
-    return layers+(wind>=25?' Ponesi kabanicu zbog vetra.':' Ponesi kišobran.');
-  }
-  if(wind>=25)return layers+' Zaštiti se od vetra.';
-  if(icon==='sun' && feels>27)return layers+' Stavi kačket.';
-  return layers;
-}
 
 function renderOutlook(){
   const panel=$('outlook');
@@ -1615,13 +1618,9 @@ function renderOutlook(){
     panel.textContent=loadingWeather?'Učitavam prognozu…':'Prognoza za polazak trenutno nije dostupna.';
     return;
   }
-  const apparent=forecast.apparent_temperature?.[i];
-  const feels=Number.isFinite(apparent)?apparent:temperature;
-  const advice=clothingAdvice(feels,icon,forecast.wind_speed_10m?.[i],forecast.precipitation?.[i]);
   panel.innerHTML=`
     <span class="outlook-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${weatherIcons[icon]}</svg></span>
-    <div><strong>Pri polasku ${Math.round(temperature)}°C · ${description}</strong>
-    <p>${advice}</p></div>`;
+    <strong>Pri polasku ${Math.round(temperature)}°C · ${description}</strong>`;
 }
 
 function showWeather(data){
@@ -1681,6 +1680,7 @@ async function updateWeather(){
     if(controller===weatherRequest){loadingWeather=false;renderOutlook();}
   }
 }
+restoreLastSearch();
 fillStations();
 render();
 switchView();
