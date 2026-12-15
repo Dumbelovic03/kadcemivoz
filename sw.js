@@ -1,6 +1,6 @@
 // Keš je ograničen na ovu aplikaciju na GitHub Pages.
 const prefix='kadcemivoz-static-';
-const version=prefix+'1';
+const version=prefix+'2';
 const scope=self.registration.scope;
 const home=new URL('index.html',scope).href;
 const files=['manifest.webmanifest','assets/icon-192.png','assets/icon-512.png',
