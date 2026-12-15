@@ -307,7 +307,14 @@ html:has(dialog[open]){overflow:hidden}
 }
 .swatch:focus-visible{outline-offset:2px}
 #themeClose{display:block;width:100%;min-height:46px;border-radius:16px;margin-top:6px;font-size:15px;font-weight:700}
+@media(max-width:420px){
+  .swatch{font-size:14px;gap:8px;padding:0 10px}
+  .swatch[aria-pressed="true"]::after{
+    position:absolute;left:17px;top:calc(50% - 7px);width:5px;height:9px;border-color:var(--base);
+  }
+}
 @media(max-width:360px){
+  .swatch[aria-pressed="true"]::after{left:14px;top:calc(50% - 6px);width:4px;height:7px}
   #themes{padding-inline:12px}
   .swatch{font-size:13px;gap:6px;padding:0 9px}
   .swatch::before{width:16px;height:16px}
@@ -448,26 +455,26 @@ const themeKey='kadcemivoz.tema';
 // Zadržavamo ključeve ranijih tema da bi se sačuvao izbor na uređaju.
 const palettes=[
   // Tamne palete
-  {id:'dark',name:'Laguna',mode:'dark',paper:'#091525',ink:'#f2faff',sub:'#cfdeed',muted:'#bbcee1',
+  {id:'dark',name:'Plava',mode:'dark',paper:'#091525',ink:'#f2faff',sub:'#cfdeed',muted:'#bbcee1',
     active:'#74edeb',end:'#82bdff',depth:'#4389a7',preview:'#154964',glows:'#0d6a8b9c #40489c80 #147c7859'},
-  {id:'dark-zelena',name:'Žad',mode:'dark',paper:'#0b1918',ink:'#f3fff8',sub:'#c8e4d9',muted:'#b3cebf',
+  {id:'dark-zelena',name:'Zelena',mode:'dark',paper:'#0b1918',ink:'#f3fff8',sub:'#c8e4d9',muted:'#b3cebf',
     active:'#a9ee9c',end:'#55ddba',depth:'#367d69',preview:'#155142',glows:'#16815c80 #38663a85 #23756664'},
-  {id:'dark-crvena',name:'Ćilibar',mode:'dark',paper:'#201713',ink:'#fff7ed',sub:'#f0ddcb',muted:'#dec6b6',
+  {id:'dark-crvena',name:'Narandžasta',mode:'dark',paper:'#201713',ink:'#fff7ed',sub:'#f0ddcb',muted:'#dec6b6',
     active:'#ffda85',end:'#ff9a62',depth:'#a15838',preview:'#603923',glows:'#9a52257a #95393d66 #99683e50'},
-  {id:'dark-roze',name:'Koral',mode:'dark',paper:'#221324',ink:'#fff6f7',sub:'#f2d7e1',muted:'#e3c0d2',
+  {id:'dark-roze',name:'Roze',mode:'dark',paper:'#221324',ink:'#fff6f7',sub:'#f2d7e1',muted:'#e3c0d2',
     active:'#ffb89d',end:'#ff86aa',depth:'#a45574',preview:'#692f48',glows:'#ac445672 #70389975 #aa593f52'},
-  {id:'dark-ljubicasta',name:'Iris',mode:'dark',paper:'#15132d',ink:'#faf8ff',sub:'#e0ddf9',muted:'#c8c5e8',
+  {id:'dark-ljubicasta',name:'Ljubičasta',mode:'dark',paper:'#15132d',ink:'#faf8ff',sub:'#e0ddf9',muted:'#c8c5e8',
     active:'#d9bbff',end:'#a2afff',depth:'#7164ad',preview:'#4d3b87',glows:'#7641be8f #264da28a #7040ac5e'},
   // Svetle palete
-  {id:'light',name:'Laguna',mode:'light',paper:'#f2f9ff',ink:'#102b48',sub:'#324f6d',muted:'#405d76',
+  {id:'light',name:'Plava',mode:'light',paper:'#f2f9ff',ink:'#102b48',sub:'#324f6d',muted:'#405d76',
     active:'#0759ab',end:'#006e83',depth:'#064471',preview:'#b9ebf8',glows:'#80caff78 #9ea8fa51 #66dfc975'},
-  {id:'light-zelena',name:'Žad',mode:'light',paper:'#f1faf4',ink:'#10362b',sub:'#305647',muted:'#3c6151',
+  {id:'light-zelena',name:'Zelena',mode:'light',paper:'#f1faf4',ink:'#10362b',sub:'#305647',muted:'#3c6151',
     active:'#00684d',end:'#257340',depth:'#004332',preview:'#c5f3d3',glows:'#70dab271 #b5da7980 #9be0cb6d'},
-  {id:'light-crvena',name:'Ćilibar',mode:'light',paper:'#fff9ef',ink:'#402516',sub:'#65472e',muted:'#765339',
+  {id:'light-crvena',name:'Narandžasta',mode:'light',paper:'#fff9ef',ink:'#402516',sub:'#65472e',muted:'#765339',
     active:'#a64112',end:'#8c5211',depth:'#71300f',preview:'#ffe0ac',glows:'#f6c57282 #ffb19270 #ffdc9270'},
-  {id:'light-roze',name:'Koral',mode:'light',paper:'#fff6f4',ink:'#421829',sub:'#6e3a4a',muted:'#784457',
+  {id:'light-roze',name:'Roze',mode:'light',paper:'#fff6f4',ink:'#421829',sub:'#6e3a4a',muted:'#784457',
     active:'#b32c52',end:'#b43c2c',depth:'#7f193b',preview:'#ffd0cd',glows:'#ff9c9480 #f9a0ca5b #ffb99071'},
-  {id:'light-ljubicasta',name:'Iris',mode:'light',paper:'#f7f5ff',ink:'#2b2352',sub:'#514572',muted:'#5a517c',
+  {id:'light-ljubicasta',name:'Ljubičasta',mode:'light',paper:'#f7f5ff',ink:'#2b2352',sub:'#514572',muted:'#5a517c',
     active:'#683bbd',end:'#4845b8',depth:'#41258c',preview:'#ddcdff',glows:'#c499ff83 #88b4ff68 #eea5ed57'}
 ];
 function paletteById(id){return palettes.find(p=>p.id===id);}
@@ -549,7 +556,7 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
     </button>
   </div>
   <div class="identity">
-    <h1 class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA2FBMVEXGNjzv7+77+vrc1NLCz9zi3Nvm4+L///8MQHaXOEu+aCjMe3wNQXduU3Hz8/PZx8bNb3HANDfWpCvl09LOr6/DkSeEUWrKYGK/cyXeubjAXizCWFbPiYu9QDHRoaK9fR+sTVnUz8zix8a8aWvQhILWlJW/P0DCTi7AfXfx2tvenqDETlHQkSj57u3KiEXFkZLFRkvIPELAgEa/c1WldCPaqqvNgyjAeDjUu3iHWHC9hofIpmrCm0j14+TKcyq2jS18YzvMq4PNsGm+qItlcV2xOT2dfGGgMT6g9kFxAAACiUlEQVRYw+3V2XKbMBQGYElEUgItiMVlh7AaDI53O/ESZ+/7v1FFe+l0xq7oXf4ZpOGCbw46EgDwlf+aYd+e3LP48+mmP0wvq+rj7aOqGr0Prly87jaycx97m93zohT2qt3xJQRAvnd4qS/7XS5YZbkLvc6S/wyyvvcFK3zmxl4HniED/bjXvWfRl17EtjyQg3i5zr3YsZ25cIuX83jpbOQjv5bxYine6DCWjbUxMFo+OnEP21uXB12Ov8dlHxvx6Wh4hvFm8HHwdNmjNye57XI3n9914ZPf3d+cG3B9ku+zWTMtFykDsxlzF+W0mc0evl2fmc9AwMbs0XhVU+CqlrH21Rz8EAKn6lgPvc0YTmu08UJgIl8MLKjqg9BzaYRMbwimEI3EwFRFJm/XiGLq8tmlai0GQojhCDQEqpDYIFAxVMXAJCEEVROrS5QhTJJErMupJGE8aYJMVQK/wliSNGFQ0raZoiAlYJmmSVgYxETbsoKDRZBpXYliayjxNZS2LM9RkSuVREgiCKYJgdhCiFJ+WZJKJCwGuilUzUmxWiF3VWw1FZqmGBiZHMyUSEF5FNymHHTFwABDGEVZ0HW5mkQQmoJHjxEIFS1TGAczK+cHJxADbUIsV3PfbaS8W5IWYaI8XJ8NXp3EYrXrv2irbGJNtpF2769MJbo6N4CeBDFmPzo+mCQ4sYDvOA1jNT03n4BUkdvW0wE/LxjrYLhuHZsKgbXsDI2hjiW+o8vQ4D/pVAykufzYtgrBkJCibdfyBQV+DiKmx8Nc03CiFeEgtMeiIB0zOaxNExNyKB/tAxUGKRo1Lv9CEHPlF5fU91eQ0sOosW17WtSU9gN2Zn2gFwfQnvMFfoH/kF/Ap4ldguVJSAAAAABJRU5ErkJggg==" width="30" height="20" alt="">kadcemivoz</h1>
+    <h1 class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA2FBMVEXGNjzv7+77+vrc1NLCz9zi3Nvm4+L///8MQHaXOEu+aCjMe3wNQXduU3Hz8/PZx8bNb3HANDfWpCvl09LOr6/DkSeEUWrKYGK/cyXeubjAXizCWFbPiYu9QDHRoaK9fR+sTVnUz8zix8a8aWvQhILWlJW/P0DCTi7AfXfx2tvenqDETlHQkSj57u3KiEXFkZLFRkvIPELAgEa/c1WldCPaqqvNgyjAeDjUu3iHWHC9hofIpmrCm0j14+TKcyq2jS18YzvMq4PNsGm+qItlcV2xOT2dfGGgMT6g9kFxAAACiUlEQVRYw+3V2XKbMBQGYElEUgItiMVlh7AaDI53O/ESZ+/7v1FFe+l0xq7oXf4ZpOGCbw46EgDwlf+aYd+e3LP48+mmP0wvq+rj7aOqGr0Prly87jaycx97m93zohT2qt3xJQRAvnd4qS/7XS5YZbkLvc6S/wyyvvcFK3zmxl4HniED/bjXvWfRl17EtjyQg3i5zr3YsZ25cIuX83jpbOQjv5bxYine6DCWjbUxMFo+OnEP21uXB12Ov8dlHxvx6Wh4hvFm8HHwdNmjNye57XI3n9914ZPf3d+cG3B9ku+zWTMtFykDsxlzF+W0mc0evl2fmc9AwMbs0XhVU+CqlrH21Rz8EAKn6lgPvc0YTmu08UJgIl8MLKjqg9BzaYRMbwimEI3EwFRFJm/XiGLq8tmlai0GQojhCDQEqpDYIFAxVMXAJCEEVROrS5QhTJJErMupJGE8aYJMVQK/wliSNGFQ0raZoiAlYJmmSVgYxETbsoKDRZBpXYliayjxNZS2LM9RkSuVREgiCKYJgdhCiFJ+WZJKJCwGuilUzUmxWiF3VWw1FZqmGBiZHMyUSEF5FNymHHTFwABDGEVZ0HW5mkQQmoJHjxEIFS1TGAczK+cHJxADbUIsV3PfbaS8W5IWYaI8XJ8NXp3EYrXrv2irbGJNtpF2769MJbo6N4CeBDFmPzo+mCQ4sYDvOA1jNT03n4BUkdvW0wE/LxjrYLhuHZsKgbXsDI2hjiW+o8vQ4D/pVAykufzYtgrBkJCibdfyBQV+DiKmx8Nc03CiFeEgtMeiIB0zOaxNExNyKB/tAxUGKRo1Lv9CEHPlF5fU91eQ0sOosW17WtSU9gN2Zn2gFwfQnvMFfoH/kF/Ap4ldguVJSAAAAABJRU5ErkJggg==" width="30" height="20" alt="">Bg voz</h1>
     <div class="current"><span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span></div>
   </div>
   <a id="weather" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>
